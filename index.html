@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alex 2027</title>
-  <link rel="icon" type="image/png" href="Icon.png" />
-  <link rel="apple-touch-icon" href="Icon.png" />
+  <link rel="icon" type="image/png" href="Icon.png?v=2" />
+  <link rel="apple-touch-icon" href="Icon.png?v=2" />
   <meta property="og:title" content="Alex 2027 | مؤتمر الشتاء – الإسكندرية" />
   <meta property="og:description" content="البرنامج الكامل والخريطة التفاعلية ومواعيد التحرك الدقيقة (14 – 15 – 16 فبراير 2027) • بيت مارمينا المندرة" />
   <meta property="og:image" content="https://alex-2027.vercel.app/Icon.png" />
@@ -1014,12 +1014,19 @@
     }
 
     .hero-logo {
-      width: 96px;
-      height: 96px;
+      width: 132px;
+      height: 132px;
       border-radius: 50%;
       object-fit: contain;
-      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.4));
       flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .hero-logo {
+        width: 104px;
+        height: 104px;
+      }
     }
 
     .hero-brand h1 {
@@ -1059,7 +1066,7 @@
     <div class="hero-inner">
       <div class="hero-badge">🌙 تزامناً مع شهر رمضان المبارك 1448 هـ • قبل صوم يونان بـ 6 أيام (الأيام فطاري)</div>
       <div class="hero-brand">
-        <img class="hero-logo" src="Icon.png" alt="لوجو مؤتمر الشتاء – الإسكندرية 2027" />
+        <img class="hero-logo" src="Icon.png?v=2" alt="لوجو مؤتمر الشتاء – الإسكندرية 2027" />
         <h1>مؤتمر الشتاء – الإسكندرية 2027</h1>
       </div>
       <p class="subtitle">
