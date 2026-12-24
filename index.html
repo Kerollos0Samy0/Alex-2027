@@ -321,13 +321,46 @@
       align-items: start;
     }
 
-    #map {
+    #map, #gmapFrame {
       width: 100%;
       height: 510px;
       border-radius: 16px;
       border: 1px solid var(--border);
       z-index: 1;
       background: #dce8f2;
+    }
+
+    #gmapFrame {
+      display: none;
+    }
+
+    .gmap-links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .gmap-route-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #f8fbff;
+      color: var(--navy);
+      transition: all 0.15s ease;
+    }
+
+    .gmap-route-btn:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
     }
 
     .map-summary {
@@ -1195,11 +1228,12 @@
 
       <div class="card">
         <div class="tabs no-print">
-          <button class="tab-btn active" onclick="filterMap('alex', this)">📍 خريطة الإسكندرية (كل الأماكن)</button>
+          <button class="tab-btn active" onclick="filterMap('alex', this)">📍 كل الأماكن</button>
           <button class="tab-btn day1" onclick="filterMap('day1', this)">اليوم 1 (الأحد)</button>
           <button class="tab-btn day2" onclick="filterMap('day2', this)">اليوم 2 (الاثنين)</button>
           <button class="tab-btn day3" onclick="filterMap('day3', this)">اليوم 3 (الثلاثاء)</button>
-          <button class="tab-btn" onclick="filterMap('full', this)">🛣️ المسار الكامل من القناطر</button>
+          <button class="tab-btn" onclick="filterMap('full', this)">🛣️ المسار من القناطر</button>
+          <button class="tab-btn" id="gmapToggleBtn" onclick="toggleGoogleMap(this)" style="margin-right:auto;border-color:#1a73e8;color:#1a73e8;">🌐 خريطة جوجل الحقيقية</button>
         </div>
 
         <div class="map-summary" id="mapSummary">
@@ -1214,8 +1248,18 @@
         </div>
 
         <div class="map-layout">
-          <div id="map"></div>
+          <div>
+            <div id="map"></div>
+            <iframe id="gmapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="خريطة جوجل الإسكندرية"></iframe>
+          </div>
           <div class="stops-panel" id="stopsPanel"></div>
+        </div>
+
+        <div class="gmap-links-bar no-print">
+          <span style="font-size:0.84rem;font-weight:800;color:var(--muted);">افتح مسار كل يوم على خرائط جوجل (اتجاهات حقيقية):</span>
+          <a class="gmap-route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=30.1936,31.1321&destination=31.2887,30.0160&waypoints=31.0168,29.6458|31.2740,30.0085&travelmode=driving">🟠 مسار اليوم 1</a>
+          <a class="gmap-route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=31.2740,30.0085&destination=31.2885,30.0330&waypoints=31.2089,29.9092|31.2137,29.8854|31.1983,29.8994|31.2740,30.0085&travelmode=driving">🔵 مسار اليوم 2</a>
+          <a class="gmap-route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=31.2740,30.0085&destination=30.1936,31.1321&waypoints=31.2163,29.9284|31.2138,29.9325&travelmode=driving">🟢 مسار اليوم 3</a>
         </div>
       </div>
     </section>
@@ -2136,10 +2180,61 @@
 
     const map = L.map('map', { scrollWheelZoom: true }).setView([31.22, 29.93], 11);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
+    const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19
-    }).addTo(map);
+    });
+
+    const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 19
+    });
+
+    const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 19
+    });
+
+    // Free, zero-API-key default basemap (replaces CartoDB)
+    osmLayer.addTo(map);
+    L.control.layers({
+      'خريطة الشوارع (OSM)': osmLayer,
+      'خريطة واضحة (Esri)': esriStreet,
+      'قمر صناعي (Satellite)': esriSat
+    }, null, { position: 'topleft' }).addTo(map);
+
+    let showGoogleMap = false;
+    let currentGmapQuery = '31.2300,29.9500';
+
+    function setGoogleMapUrl(q, z) {
+      currentGmapQuery = q;
+      document.getElementById('gmapFrame').src =
+        `https://maps.google.com/maps?q=${encodeURIComponent(q)}&hl=ar&z=${z || 13}&output=embed`;
+    }
+
+    function toggleGoogleMap(btn) {
+      showGoogleMap = !showGoogleMap;
+      const leafletEl = document.getElementById('map');
+      const gmapEl = document.getElementById('gmapFrame');
+      if (showGoogleMap) {
+        leafletEl.style.display = 'none';
+        gmapEl.style.display = 'block';
+        if (!gmapEl.src) setGoogleMapUrl('Alexandria, Egypt', 11);
+        btn.classList.add('active');
+        btn.style.background = '#1a73e8';
+        btn.style.color = '#fff';
+        btn.textContent = '↩️ رجوع للخريطة التفاعلية بكل المسارات';
+        document.getElementById('mapSummaryTitle').textContent = 'خريطة جوجل الحقيقية — اضغط على أي مكان من القائمة الجانبية لعرضه على خرائط جوجل!';
+      } else {
+        gmapEl.style.display = 'none';
+        leafletEl.style.display = 'block';
+        setTimeout(() => map.invalidateSize(), 60);
+        btn.classList.remove('active');
+        btn.style.background = '#fff';
+        btn.style.color = '#1a73e8';
+        btn.textContent = '🌐 خريطة جوجل الحقيقية';
+      }
+    }
 
     let markersLayer = L.layerGroup().addTo(map);
     let routeLayer = L.layerGroup().addTo(map);
@@ -2160,8 +2255,13 @@
     }
 
     function filterMap(mode, btn) {
+      if (showGoogleMap) {
+        toggleGoogleMap(document.getElementById('gmapToggleBtn'));
+      }
       if (btn) {
-        btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.parentElement.querySelectorAll('.tab-btn').forEach(b => {
+          if (b.id !== 'gmapToggleBtn') b.classList.remove('active');
+        });
         btn.classList.add('active');
       }
 
@@ -2201,8 +2301,13 @@
           </div>
         `;
         item.onclick = () => {
-          map.setView(p.coords, Math.max(map.getZoom(), 14), { animate: true });
-          marker.openPopup();
+          if (showGoogleMap) {
+            setGoogleMapUrl(`${p.coords[0]},${p.coords[1]}`, 15);
+            document.getElementById('mapSummaryTitle').textContent = `عرض على خرائط جوجل: ${p.name}`;
+          } else {
+            map.setView(p.coords, Math.max(map.getZoom(), 14), { animate: true });
+            marker.openPopup();
+          }
         };
         panel.appendChild(item);
       });
