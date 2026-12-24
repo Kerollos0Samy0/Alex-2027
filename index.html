@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alex 2027</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230b2545'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='38'>%E2%9D%84%EF%B8%8F</text></svg>" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
+  <meta property="og:title" content="Alex 2027 | مؤتمر الشتاء – الإسكندرية" />
+  <meta property="og:description" content="البرنامج الكامل والخريطة التفاعلية ومواعيد التحرك الدقيقة (14 – 15 – 16 فبراير 2027) • بيت مارمينا المندرة" />
+  <meta property="og:image" content="https://alex-2027.vercel.app/images/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1001,6 +1005,29 @@
       font-family: inherit;
     }
 
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      background: #0b2545;
+      flex-shrink: 0;
+    }
+
+    .hero-brand h1 {
+      margin-bottom: 0;
+    }
+
     /* Print */
     @media print {
       .top-nav, .hero-actions, .tabs, #map-section .stops-panel, .no-print {
@@ -1033,7 +1060,10 @@
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-badge">🌙 تزامناً مع شهر رمضان المبارك 1448 هـ • قبل صوم يونان بـ 6 أيام (الأيام فطاري)</div>
-      <h1>مؤتمر الشتاء – الإسكندرية 2027</h1>
+      <div class="hero-brand">
+        <img class="hero-logo" src="images/favicon.png" alt="لوجو مؤتمر الشتاء – الإسكندرية 2027" />
+        <h1>مؤتمر الشتاء – الإسكندرية 2027</h1>
+      </div>
       <p class="subtitle">
         البرنامج الكامل والخريطة التفاعلية ومواعيد التحرك الدقيقة وأوقات الفتح في رمضان
         <br />
