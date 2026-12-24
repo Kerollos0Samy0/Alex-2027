@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مؤتمر الشتاء – الإسكندرية 2027 | البرنامج والخريطة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <style>
+    :root {
+      --navy: #0b2545;
+      --navy-2: #133b5c;
+      --teal: #1d6fa5;
+      --sky: #3fa7d6;
+      --gold: #d99b26;
+      --gold-soft: #fff6e0;
+      --amber: #d97706;
+      --blue: #0284c7;
+      --emerald: #059669;
+      --purple: #7c3aed;
+      --rose: #e11d48;
+      --bg: #f3f7fb;
+      --card: #ffffff;
+      --text: #162436;
+      --muted: #5a6c80;
+      --border: #dfe8f2;
+      --shadow: 0 10px 30px rgba(11, 37, 69, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(7, 27, 51, 0.88) 0%, rgba(13, 53, 89, 0.78) 55%, rgba(22, 93, 133, 0.72) 100%),
+        url('images/corniche_night.jpg') center/cover no-repeat;
+      color: #fff;
+      padding: 48px 20px 60px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(217, 155, 38, 0.22), transparent 40%),
+        radial-gradient(circle at 82% 75%, rgba(63, 167, 214, 0.25), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #ffe8a3;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p.subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #161616;
+      box-shadow: 0 6px 18px rgba(217, 155, 38, 0.35);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .kpi-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    /* Sticky nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .top-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .top-nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      white-space: nowrap;
+      padding: 7px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #eef4fa;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    section {
+      margin-bottom: 42px;
+      scroll-margin-top: 72px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    /* Alerts strip */
+    .notice-banner {
+      background: linear-gradient(90deg, #fff8e7, #fef3c7);
+      border: 1px solid #f5d07a;
+      border-right: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.94rem;
+    }
+
+    .notice-banner strong {
+      color: #7c4a03;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(11, 37, 69, 0.2);
+    }
+
+    .tab-btn.day1.active { background: var(--amber); border-color: var(--amber); }
+    .tab-btn.day2.active { background: var(--blue); border-color: var(--blue); }
+    .tab-btn.day3.active { background: var(--emerald); border-color: var(--emerald); }
+
+    /* Map Layout */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    #map {
+      width: 100%;
+      height: 510px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      z-index: 1;
+      background: #dce8f2;
+    }
+
+    .map-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #eef5fc;
+      border: 1px solid #d5e4f3;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .stops-panel {
+      max-height: 510px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 4px;
+    }
+
+    .stop-item {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .stop-item:hover {
+      border-color: var(--teal);
+      background: #f5faff;
+      transform: translateX(-2px);
+    }
+
+    .stop-num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .stop-meta h4 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .stop-meta p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Travel Times Table */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .route-day-card {
+      border-top: 4px solid var(--navy);
+    }
+
+    .route-day-card.d1 { border-top-color: var(--amber); }
+    .route-day-card.d2 { border-top-color: var(--blue); }
+    .route-day-card.d3 { border-top-color: var(--emerald); }
+
+    .route-day-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .leg {
+      position: relative;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f6f9fd;
+      border: 1px solid #e5edf5;
+      margin-bottom: 9px;
+    }
+
+    .leg-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+
+    .leg-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 5px;
+      font-size: 0.82rem;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: #e3eef9;
+      color: #0d3b66;
+    }
+
+    .stat-chip.time {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .stat-chip.walk {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .leg-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .day-total {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    /* Schedule Timeline */
+    .day-block {
+      margin-bottom: 24px;
+    }
+
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .day-header.d1 { background: linear-gradient(135deg, #b45309, #d97706); }
+    .day-header.d2 { background: linear-gradient(135deg, #0369a1, #0284c7); }
+    .day-header.d3 { background: linear-gradient(135deg, #047857, #059669); }
+
+    .day-header h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .day-meals-tag {
+      font-size: 0.84rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .timeline {
+      position: relative;
+      padding-right: 26px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      right: 9px;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      background: #d5e2ee;
+      border-radius: 2px;
+    }
+
+    .t-item {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 128px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(11, 37, 69, 0.04);
+    }
+
+    .t-item::before {
+      content: "";
+      position: absolute;
+      right: -23px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px #94a3b8;
+      background: #94a3b8;
+    }
+
+    .t-item.type-spiritual::before { background: var(--purple); box-shadow: 0 0 0 2px var(--purple); }
+    .t-item.type-place::before { background: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+    .t-item.type-meal-in::before { background: var(--emerald); box-shadow: 0 0 0 2px var(--emerald); }
+    .t-item.type-meal-out::before { background: var(--amber); box-shadow: 0 0 0 2px var(--amber); }
+    .t-item.type-travel::before { background: var(--navy); box-shadow: 0 0 0 2px var(--navy); }
+
+    .t-item.type-meal-in.last-dinner {
+      background: #f3fdf8;
+      border-color: #86efac;
+    }
+
+    .t-time {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .t-content h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .t-content p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-spiritual { background: #f3e8ff; color: #6b21a8; }
+    .badge-place { background: #e0f2fe; color: #075985; }
+    .badge-meal-in { background: #d1fae5; color: #065f46; }
+    .badge-meal-out { background: #fef3c7; color: #92400e; }
+    .badge-travel { background: #e2e8f0; color: #1e293b; }
+    .badge-warn { background: #ffe4e6; color: #9f1239; }
+
+    /* Ramadan Verification Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef4fa;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    tr:hover td {
+      background: #f9fcff;
+    }
+
+    /* Checklist */
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .check-item.done {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 26px 16px 38px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    /* Custom Leaflet Markers */
+    .custom-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      border: 3px solid #fff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+    }
+
+    .leaflet-popup-content {
+      font-family: 'Cairo', sans-serif !important;
+      direction: rtl;
+      text-align: right;
+      min-width: 210px;
+      line-height: 1.5;
+    }
+
+    .popup-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 10px;
+      background: var(--navy);
+      color: #fff !important;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      transition: transform 0.25s ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .map-layout {
+        grid-template-columns: 1fr;
+      }
+      #map {
+        height: 390px;
+      }
+      .stops-panel {
+        max-height: 260px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .t-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .badge {
+        justify-self: start;
+      }
+    }
+
+    /* Photo Gallery Cards */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .photo-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(11, 37, 69, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(11, 37, 69, 0.12);
+    }
+
+    .photo-wrap {
+      position: relative;
+      height: 185px;
+      overflow: hidden;
+      background: #dce8f2;
+      cursor: pointer;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-card:hover .photo-wrap img {
+      transform: scale(1.05);
+    }
+
+    .photo-placeholder {
+      height: 185px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #fff;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .photo-placeholder .big-icon {
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .photo-placeholder small {
+      font-size: 0.78rem;
+      opacity: 0.88;
+    }
+
+    .photo-day-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .photo-caption-tag {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(11, 37, 69, 0.72);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .photo-body {
+      padding: 13px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .photo-body h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .photo-body p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .photo-link {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    .photo-link:hover {
+      text-decoration: underline;
+    }
+
+    .alt-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: block;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 18, 32, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 99999;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.02rem;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      left: 22px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Print */
+    @media print {
+      .top-nav, .hero-actions, .tabs, #map-section .stops-panel, .no-print {
+        display: none !important;
+      }
+      .hero {
+        padding: 20px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .map-layout {
+        grid-template-columns: 1fr;
+      }
+      #map {
+        height: 320px;
+      }
+      .card, .t-item {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .day-block {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">🌙 تزامناً مع شهر رمضان المبارك 1448 هـ • قبل صوم يونان بـ 6 أيام (الأيام فطاري)</div>
+      <h1>مؤتمر الشتاء – الإسكندرية 2027</h1>
+      <p class="subtitle">
+        البرنامج الكامل والخريطة التفاعلية ومواعيد التحرك الدقيقة وأوقات الفتح في رمضان
+        <br />
+        <strong>14 – 15 – 16 فبراير 2027</strong> (الأحد • الاثنين • الثلاثاء) — الإقامة في <strong>بيت مارمينا المندرة</strong>
+      </p>
+
+      <div class="hero-actions no-print">
+        <a href="#schedule-section" class="btn btn-gold">📅 عرض الجدول الكامل</a>
+        <a href="#map-section" class="btn btn-glass">🗺️ الخريطة التفاعلية</a>
+        <button class="btn btn-glass" onclick="copyWhatsApp()">📲 نسخ رسالة واتساب للمشتركين</button>
+        <button class="btn btn-glass" onclick="window.print()">🖨️ طباعة / PDF</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">التحرك من</div>
+          <div class="kpi-value">القناطر الخيرية</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">مقر الإقامة</div>
+          <div class="kpi-value">بيت مارمينا المندرة</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">عدد المحطات</div>
+          <div class="kpi-value">8 أماكن + القداس</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">البرنامج الروحي</div>
+          <div class="kpi-value">قداس • 3 كلمات • صلاة • تسبحة</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">أذان المغرب (رمضان)</div>
+          <div class="kpi-value">≈ 5:29 مساءً</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAV -->
+  <nav class="top-nav no-print">
+    <div class="top-nav-inner">
+      <a class="nav-pill" href="#gallery-section">📸 صور الأماكن</a>
+      <a class="nav-pill" href="#map-section">🗺️ الخريطة والمسارات</a>
+      <a class="nav-pill" href="#routes-section">🚌 أوقات الطريق بالتفصيل</a>
+      <a class="nav-pill" href="#schedule-section">📅 جدول الـ 3 أيام</a>
+      <a class="nav-pill" href="#alternatives-section">🔄 بدائل القلعة</a>
+      <a class="nav-pill" href="#ramadan-section">🌙 مواعيد الأماكن في رمضان</a>
+      <a class="nav-pill" href="#checklist-section">✅ قائمة تأكيدات المنظم</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- TOP NOTICE -->
+    <div class="notice-banner">
+      <div style="font-size:1.35rem;">⚠️</div>
+      <div>
+        <strong>أهم 3 ملاحظات لرمضان 2027 في البرنامج:</strong>
+        1) <strong>مكتبة الإسكندرية</strong> بتقفل بدري في رمضان (<strong>10:00 ص – 2:00 ظ</strong>)، فحطيناها الصبح اليوم التاني.
+        2) <strong>قلعة قايتباي</strong> شباك التذاكر بيقفل <strong>3:00 عصراً</strong>، فبنزورها 12:15 ظ.
+        3) <strong>ملاهي المعمورة</strong> بتشتغل بقوة في رمضان بعد الإفطار (حوالي <strong>8:00 م</strong>)، فعشان كده بدلناها مع التسبحة!
+      </div>
+    </div>
+
+    <!-- PHOTO GALLERY SECTION -->
+    <section id="gallery-section">
+      <div class="section-head">
+        <div>
+          <h2>📸 صور أماكن المؤتمر (عشان الكل يشوف ويتحمس!)</h2>
+          <p>اضغط على أي صورة لتكبيرها بالحجم الكامل. الأماكن اللي ملهاش صورة حرة متاحة حاطين رابط مباشر لصورها الحقيقية على جوجل.</p>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- 1. Montaza -->
+        <article class="photo-card">
+          <div class="photo-wrap" onclick="openLightbox('images/montaza.jpg', 'حدائق قصر المنتزه – اليوم الأول (5:30 – 7:00 م)')">
+            <img src="images/montaza.jpg" alt="قصر المنتزه الإسكندرية" loading="lazy" />
+            <span class="photo-day-tag" style="background:var(--amber)">اليوم 1</span>
+          </div>
+          <div class="photo-body">
+            <h4>حدائق قصر المنتزه</h4>
+            <p>الأحد 5:30 – 7:00 م • 10–15 دقيقة من البيت • مفتوحة يومياً حتى 11:00 م.</p>
+            <a class="photo-link" href="https://www.google.com/maps/search/?api=1&query=31.2887,30.0160" target="_blank" rel="noopener">عرض على خرائط جوجل ↗</a>
+          </div>
+        </article>
+
+        <!-- 2. Bibliotheca -->
+        <article class="photo-card">
+          <div class="photo-wrap" onclick="openLightbox('images/biblio.jpg', 'مكتبة الإسكندرية – اليوم الثاني (10:00 ص – 12:00 ظ)')">
+            <img src="images/biblio.jpg" alt="مكتبة الإسكندرية" loading="lazy" />
+            <span class="photo-day-tag" style="background:var(--blue)">اليوم 2</span>
+          </div>
+          <div class="photo-body">
+            <h4>مكتبة الإسكندرية</h4>
+            <p>الاثنين 10:00 ص – 12:00 ظ • متظبطة مع موعد رمضان (10 ص – 2 ظ).</p>
+            <a class="photo-link" href="https://www.google.com/maps/search/?api=1&query=31.2089,29.9092" target="_blank" rel="noopener">عرض على خرائط جوجل ↗</a>
+          </div>
+        </article>
+
+        <!-- 3. Qaitbay -->
+        <article class="photo-card">
+          <div class="photo-wrap" onclick="openLightbox('images/qaitbay.jpg', 'قلعة قايتباي – اليوم الثاني (12:15 – 1:45 ظ)')">
+            <img src="images/qaitbay.jpg" alt="قلعة قايتباي الإسكندرية" loading="lazy" />
+            <span class="photo-day-tag" style="background:var(--blue)">اليوم 2</span>
+          </div>
+          <div class="photo-body">
+            <h4>قلعة قايتباي (بحري)</h4>
+            <p>الاثنين 12:15 – 1:45 ظ • قبل غلق شباك التذاكر (3:00 م في رمضان).</p>
+            <a class="photo-link" href="https://www.google.com/maps/search/?api=1&query=31.2137,29.8854" target="_blank" rel="noopener">عرض على خرائط جوجل ↗</a>
+          </div>
+        </article>
+
+        <!-- 4. St Mark Cathedral -->
+        <article class="photo-card">
+          <div class="photo-wrap" onclick="openLightbox('images/cathedral.jpg', 'كاتدرائية مارمرقس (المرقسية) – اليوم الثاني (2:00 – 3:00 م)')">
+            <img src="images/cathedral.jpg" alt="كاتدرائية مارمرقس الإسكندرية" style="object-position:center 22%" loading="lazy" />
+            <span class="photo-day-tag" style="background:var(--blue)">اليوم 2</span>
+          </div>
+          <div class="photo-body">
+            <h4>كاتدرائية مارمرقس (محطة الرمل)</h4>
+            <p>الاثنين 2:00 – 3:00 م • أقدم كرسي مرقسي ومزار القديسين.</p>
+            <a class="photo-link" href="https://www.google.com/maps/search/?api=1&query=31.1983,29.8994" target="_blank" rel="noopener">عرض على خرائط جوجل ↗</a>
+          </div>
+        </article>
+
+        <!-- 5. Maamoura -->
+        <article class="photo-card">
+          <div class="photo-wrap" onclick="openLightbox('images/maamoura.jpg', 'منطقة المعمورة – ملاهي المعمورة (كوتة بارك) الاثنين 8:00 – 9:55 م')">
+            <img src="images/maamoura.jpg" alt="المعمورة الإسكندرية" loading="lazy" />
+            <span class="photo-day-tag" style="background:var(--blue)">اليوم 2</span>
+            <span class="photo-caption-tag">منطقة المعمورة</span>
+          </div>
+          <div class="photo-body">
+            <h4>المعمورة (ملاهي كوتة بارك)</h4>
+            <p>الاثنين 8:00 – 9:55 م • سهرة الألعاب والفسحة بعد التسبحة والكلمة الثالثة.</p>
+            <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=ملاهي+المعمورة+كوتة+بارك+الاسكندرية" target="_blank" rel="noopener">شاهد صور ألعاب الملاهي على جوجل ↗</a>
+          </div>
+        </article>
+
+        <!-- 6. Feteer Dahab -->
+        <article class="photo-card">
+          <div class="photo-wrap" onclick="openLightbox('images/feteer.jpg', 'فطير مصري – صورة توضيحية لغداء فطائر دهب سبورتنج')">
+            <img src="images/feteer.jpg" alt="فطير مصري مشلتت" loading="lazy" />
+            <span class="photo-day-tag" style="background:var(--emerald)">اليوم 3</span>
+            <span class="photo-caption-tag">صورة توضيحية</span>
+          </div>
+          <div class="photo-body">
+            <h4>فطائر وبيتزا دهب (سبورتنج)</h4>
+            <p>الثلاثاء 12:30 – 2:00 ظ • غداء بره المؤتمر (⚠️ تأكد من فتح الصالة الظهر في رمضان).</p>
+            <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=فطائر+دهب+سبورتنج+الاسكندرية" target="_blank" rel="noopener">شاهد صور المطعم والمنيو ↗</a>
+          </div>
+        </article>
+
+        <!-- 7. Abu Sefein Sidi Kreir -->
+        <article class="photo-card">
+          <div class="photo-placeholder" style="background:linear-gradient(135deg,#78350f,#d97706);">
+            <span class="big-icon">⛪</span>
+            <strong>دير أبو سيفين – سيدي كرير</strong>
+            <small>الكيلو 36 طريق الساحل</small>
+          </div>
+          <div class="photo-body">
+            <h4>دير الشهيد أبو سيفين سيدي كرير</h4>
+            <p>الأحد 7:45 – 11:15 ص • قداس يوم الأحد + فطار بعده + زيارة الدير.</p>
+            <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=دير+ابو+سيفين+سيدي+كرير+الاسكندرية" target="_blank" rel="noopener">شاهد صور الدير الحقيقية على جوجل ↗</a>
+          </div>
+        </article>
+
+        <!-- 8. St George Sporting -->
+        <article class="photo-card">
+          <div class="photo-placeholder" style="background:linear-gradient(135deg,#065f46,#059669);">
+            <span class="big-icon">✝️</span>
+            <strong>مارجرجس سبورتنج</strong>
+            <small>مزار أبونا بيشوي كامل</small>
+          </div>
+          <div class="photo-body">
+            <h4>كنيسة مارجرجس سبورتنج</h4>
+            <p>الثلاثاء 10:45 ص – 12:15 ظ • 5–8 دقايق مشي فقط لفطائر دهب.</p>
+            <a class="photo-link" href="https://www.google.com/search?tbm=isch&q=كنيسة+مارجرجس+سبورتنج+الاسكندرية" target="_blank" rel="noopener">شاهد صور الكنيسة الحقيقية على جوجل ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section id="map-section">
+      <div class="section-head">
+        <div>
+          <h2>🗺️ خريطة الأماكن والمسارات</h2>
+          <p>اضغط على أي يوم لفلترة المسار، أو اضغط على أي محطة لعرض التفاصيل ورابط خرائط جوجل المباشر.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabs no-print">
+          <button class="tab-btn active" onclick="filterMap('alex', this)">📍 خريطة الإسكندرية (كل الأماكن)</button>
+          <button class="tab-btn day1" onclick="filterMap('day1', this)">اليوم 1 (الأحد)</button>
+          <button class="tab-btn day2" onclick="filterMap('day2', this)">اليوم 2 (الاثنين)</button>
+          <button class="tab-btn day3" onclick="filterMap('day3', this)">اليوم 3 (الثلاثاء)</button>
+          <button class="tab-btn" onclick="filterMap('full', this)">🛣️ المسار الكامل من القناطر</button>
+        </div>
+
+        <div class="map-summary" id="mapSummary">
+          <div><strong id="mapSummaryTitle">كل أماكن المؤتمر داخل الإسكندرية (9 نقاط شاملة بيت الإقامة)</strong></div>
+          <div class="legend">
+            <span><i class="dot" style="background:var(--navy)"></i>بيت الإقامة</span>
+            <span><i class="dot" style="background:var(--amber)"></i>اليوم 1</span>
+            <span><i class="dot" style="background:var(--blue)"></i>اليوم 2</span>
+            <span><i class="dot" style="background:var(--emerald)"></i>اليوم 3</span>
+            <span><i class="dot" style="background:var(--purple)"></i>القناطر</span>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <div id="map"></div>
+          <div class="stops-panel" id="stopsPanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAVEL TIMES SECTION -->
+    <section id="routes-section">
+      <div class="section-head">
+        <div>
+          <h2>🚌 وقت الطريق والمسافات بالظبط (بالباص)</h2>
+          <p>الأزمنة محسوبة لباص سياحي (سرعة أهدى قليلاً من الملاكي) مع توضيح حالة الطريق الطبيعي وقت الذروة.</p>
+        </div>
+      </div>
+
+      <div class="routes-grid">
+        <!-- Day 1 -->
+        <div class="card route-day-card d1">
+          <h3><span>اليوم الأول – الأحد</span> <span class="badge badge-meal-out">14 فبراير</span></h3>
+          <div class="leg">
+            <div class="leg-title">1. القناطر الخيرية ← دير أبو سيفين سيدي كرير</div>
+            <div class="leg-stats">
+              <span class="stat-chip">📏 ≈ 215 كم</span>
+              <span class="stat-chip time">⏱️ 2:45 – 3:00 ساعة</span>
+            </div>
+            <div class="leg-note">الطريق: الدائري الإقليمي / الصحراوي ← محور التعمير ← الكيلو 36 الساحلي.</div>
+          </div>
+          <div class="leg">
+            <div class="leg-title">2. دير أبو سيفين سيدي كرير ← بيت مارمينا المندرة</div>
+            <div class="leg-stats">
+              <span class="stat-chip">📏 ≈ 48 كم</span>
+              <span class="stat-chip time">⏱️ 45 – 65 دقيقة</span>
+            </div>
+            <div class="leg-note">عبر محور التعمير والطريق الساحلي الدولي (الأسرع للباصات).</div>
+          </div>
+          <div class="leg">
+            <div class="leg-title">3. بيت مارمينا المندرة ← قصر المنتزه (ذهاب)</div>
+            <div class="leg-stats">
+              <span class="stat-chip">📏 ≈ 2.5 كم</span>
+              <span class="stat-chip time">⏱️ 10 – 15 دقيقة</span>
+            </div>
+            <div class="leg-note">تحرك 5:15 م — وقت المغرب والشارع هادي جداً.</div>
+          </div>
+          <div class="leg">
+            <div class="leg-title">4. قصر المنتزه ← بيت مارمينا المندرة (عودة)</div>
+            <div class="leg-stats">
+              <span class="stat-chip">📏 ≈ 2.5 كم</span>
+              <span class="stat-chip time">⏱️ 10 – 15 دقيقة</span>
+            </div>
+            <div class="leg-note">تحرك 7:00 م للوصول قبل كلمة روحية (2).</div>
+          </div>
+          <div class="day-total">
+            <span>إجمالي وقت الباص اليوم 1</span>
+            <span>≈ 4:00 – 4:30 ساعة</span>
+          </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="card route-day-card d2">
+          <h3><span>اليوم الثاني – الاثنين</span> <span class="badge badge-place">15 فبراير</span></h3>
+          <div class="leg">
+            <div class="leg-title">1. بيت مارمينا المندرة ← مكتبة الإسكندرية</div>
+            <div class="leg-stats">
+              <span class="stat-chip">📏 ≈ 12 كم</span>
+              <span class="stat-chip time">⏱️ 30 – 45 دقيقة</span>
+            </div>
+            <div class="leg-note">تحرك 9:00 ص على الكورنيش (وصول 9:45 ص).</div>
+          </div>
+          <div class="leg">
+            <div class="leg-title">2. مكتبة الإسكندرية ← قلعة قايتباي</div>
+            <div class="leg-stats">
+              <span class="stat-chip">📏 ≈ 3.5 كم</span>
+              <span class="stat-chip time">⏱️ 15 – 20 دقيقة</span>
+            </div>
+            <div class="leg-note">تحرك 12:00 ظ باتجاه بحري / الأنفوشي.</div>
+          </div>
+          <div class="leg">
+            <div class="leg-title">3. قلعة قايتباي ← كاتدرائية مارمرقس (محطة الرمل)</div>
+            <div class="leg-stats">
+              <span class="stat-chip">📏 ≈ 2.5 كم</span>
+              <span class="stat-chip time">⏱️ 12 – 18 دقيقة</span>
+            </div>
+            <div class="leg-note">تحرك 1:45 م — شوارع محطة الرمل ضيقة قليلاً.</div>
+          </div>
+          <div class="leg">
+            <div class="leg-title">4. كاتدرائية مارمرقس ← بيت مارمينا المندرة (عودة)</div>
+            <div class="leg-stats">
+              <span class="stat-chip">📏 ≈ 13 كم</span>
+              <span class="stat-chip time">⏱️ 35 – 50 دقيقة</span>
+            </div>
+            <div class="leg-note">تحرك 3:00 م عشان نسبق زحمة قبل الفطار (4:00 – 5:15 م).</div>
+          </div>
+          <div class="leg">
+            <div class="leg-title">5. بيت مارمينا المندرة ← ملاهي المعمورة (ذهاب)</div>
+            <div class="leg-stats">
+              <span class="stat-chip">📏 ≈ 4 كم</span>
+              <span class="stat-chip time">⏱️ 12 – 18 دقيقة</span>
+            </div>
+            <div class="leg-note">تحرك 7:45 م للوصول مع فتح الألعاب في رمضان (8:00 م).</div>
+          </div>
+          <div class="leg">
+            <div class="leg-title">6. ملاهي المعمورة ← بيت مارمينا المندرة (عودة)</div>
+            <div class="leg-stats">
+              <span class="stat-chip">📏 ≈ 4 كم</span>
+              <span class="stat-chip time">⏱️ 12 – 18 دقيقة</span>
+            </div>
+            <div class="leg-note">تحرك 9:55 م للوصول للعشاء في الشقة (10:15 م).</div>
+          </div>
+          <div class="day-total">
+            <span>إجمالي وقت الباص اليوم 2</span>
+            <span>≈ 1:55 – 2:50 ساعة</span>
+          </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="card route-day-card d3">
+          <h3><span>اليوم الثالث – الثلاثاء</span> <span class="badge badge-meal-in">16 فبراير</span></h3>
+          <div class="leg">
+            <div class="leg-title">1. بيت مارمينا المندرة ← كنيسة مارجرجس سبورتنج</div>
+            <div class="leg-stats">
+              <span class="stat-chip">📏 ≈ 9.5 كم</span>
+              <span class="stat-chip time">⏱️ 25 – 35 دقيقة</span>
+            </div>
+            <div class="leg-note">عبر طريق الجيش / الكورنيش أو شارع أبو قير.</div>
+          </div>
+          <div class="leg">
+            <div class="leg-title">2. مارجرجس سبورتنج ← فطائر دهب (فرع سبورتنج)</div>
+            <div class="leg-stats">
+              <span class="stat-chip">📏 ≈ 0.5 كم</span>
+              <span class="stat-chip walk">🚶 5 – 8 دقايق مشي</span>
+            </div>
+            <div class="leg-note">فرع دهب: 182 ش عمر لطفي أمام نادي سبورتنج / محطة الترام.</div>
+          </div>
+          <div class="leg">
+            <div class="leg-title">3. سبورتنج ← القناطر الخيرية (العودة)</div>
+            <div class="leg-stats">
+              <span class="stat-chip">📏 ≈ 200 كم</span>
+              <span class="stat-chip time">⏱️ 2:45 – 3:15 ساعة</span>
+            </div>
+            <div class="leg-note">الوصول المتوقع للقناطر حوالي 5:00 – 5:30 م (وقت أذان المغرب).</div>
+          </div>
+          <div class="day-total">
+            <span>إجمالي وقت الباص اليوم 3</span>
+            <span>≈ 3:15 – 3:55 ساعة</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE SECTION -->
+    <section id="schedule-section">
+      <div class="section-head">
+        <div>
+          <h2>📅 الجدول الزمني النهائي للمؤتمر</h2>
+          <p>مضبوط حسب مواعيد رمضان، و<strong>فطار أول يوم بعد القداس</strong> (صيام قبل التناول)، و<strong>العشاء آخر حاجة في اليوم جوه الشقة</strong>.</p>
+        </div>
+      </div>
+
+      <div class="tabs no-print">
+        <button class="tab-btn active" onclick="filterSchedule('all', this)">عرض الـ 3 أيام</button>
+        <button class="tab-btn day1" onclick="filterSchedule('d1', this)">اليوم الأول (الأحد)</button>
+        <button class="tab-btn day2" onclick="filterSchedule('d2', this)">اليوم الثاني (الاثنين)</button>
+        <button class="tab-btn day3" onclick="filterSchedule('d3', this)">اليوم الثالث (الثلاثاء)</button>
+      </div>
+
+      <!-- DAY 1 -->
+      <div class="day-block" data-day="d1">
+        <div class="day-header d1">
+          <h3>اليوم الأول – الأحد 14 فبراير 2027</h3>
+          <div class="day-meals-tag">فطار: بره المؤتمر • غداء وعشاء: على المؤتمر</div>
+        </div>
+        <div class="timeline">
+          <div class="t-item type-travel">
+            <div class="t-time">5:00 – 7:45 ص</div>
+            <div class="t-content">
+              <h4>التحرك من القناطر الخيرية إلى دير أبو سيفين سيدي كرير</h4>
+              <p>≈ 215 كم (2:45 – 3:00 ساعة) عبر الصحراوي ومحور التعمير — صيام للتناول</p>
+            </div>
+            <span class="badge badge-travel">🚌 سفر</span>
+          </div>
+
+          <div class="t-item type-spiritual">
+            <div class="t-time">7:45 – 9:30 ص</div>
+            <div class="t-content">
+              <h4>قداس يوم الأحد – دير أبو سيفين سيدي كرير</h4>
+              <p>بداية المؤتمر روحياً في الكيلو 36 الساحلي (مهم التأكد من ميعاد قداس الدير مسبقاً)</p>
+            </div>
+            <span class="badge badge-spiritual">✝️ قداس</span>
+          </div>
+
+          <div class="t-item type-meal-out">
+            <div class="t-time">9:30 – 10:15 ص</div>
+            <div class="t-content">
+              <h4>فطار اليوم الأول (بعد القداس مباشرة)</h4>
+              <p>وجبات/سندوتشات في الباص أو ساحة الدير بعد انتهاء القداس والتناول</p>
+            </div>
+            <span class="badge badge-meal-out">🥐 بره المؤتمر</span>
+          </div>
+
+          <div class="t-item type-place">
+            <div class="t-time">10:15 – 11:15 ص</div>
+            <div class="t-content">
+              <h4>استكمال زيارة دير أبو سيفين سيدي كرير</h4>
+              <p>كنائس الدير والمزار ومكتبة/منتجات الدير</p>
+            </div>
+            <span class="badge badge-place">🏛️ زيارة</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">11:15 ص – 12:15 ظ</div>
+            <div class="t-content">
+              <h4>التحرك من دير أبو سيفين إلى بيت مارمينا المندرة</h4>
+              <p>≈ 48 كم (45 – 65 دقيقة) عبر محور التعمير والطريق الساحلي الدولي</p>
+            </div>
+            <span class="badge badge-travel">🚌 إلى البيت</span>
+          </div>
+
+          <div class="t-item type-place">
+            <div class="t-time">12:15 – 1:15 ظ</div>
+            <div class="t-content">
+              <h4>الوصول والتسكين في البيت (بيت مارمينا المندرة)</h4>
+              <p>استلام الشقق وتنزيل الشنط والاستعداد لبداية البرنامج</p>
+            </div>
+            <span class="badge badge-travel">🏠 تسكين</span>
+          </div>
+
+          <div class="t-item type-spiritual">
+            <div class="t-time">1:15 – 2:15 ظ</div>
+            <div class="t-content">
+              <h4>كلمة روحية (1) – الافتتاحية (في البيت)</h4>
+              <p>البدء بموضوع المؤتمر والتعارف داخل بيت مارمينا</p>
+            </div>
+            <span class="badge badge-spiritual">✝️ كلمة روحية 1</span>
+          </div>
+
+          <div class="t-item type-meal-in">
+            <div class="t-time">2:15 – 3:15 ظ</div>
+            <div class="t-content">
+              <h4>غداء اليوم الأول (في البيت)</h4>
+              <p>وجبة غداء جماعية داخل بيت مارمينا المندرة</p>
+            </div>
+            <span class="badge badge-meal-in">🍽️ على المؤتمر</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">3:15 – 5:15 م</div>
+            <div class="t-content">
+              <h4>راحة من السفر (في الشقق)</h4>
+              <p>نوم واستجمام وتغيير هدوم (هنتحرك قرب أذان المغرب 5:29 م بعد هدوء الزحمة)</p>
+            </div>
+            <span class="badge badge-travel">😴 راحة</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">5:15 – 5:30 م</div>
+            <div class="t-content">
+              <h4>التحرك من البيت إلى حدائق قصر المنتزه</h4>
+              <p>≈ 2.5 كم (10 – 15 دقيقة بالباص)</p>
+            </div>
+            <span class="badge badge-travel">🚌 من البيت</span>
+          </div>
+
+          <div class="t-item type-place">
+            <div class="t-time">5:30 – 7:00 م</div>
+            <div class="t-content">
+              <h4>حدائق قصر المنتزه</h4>
+              <p>مفتوحة يومياً لحد 11:00 م • الشارع هادي جداً وقت المغرب (تذكرة ≈ 50 ج)</p>
+            </div>
+            <span class="badge badge-place">🏛️ فسحة</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">7:00 – 7:15 م</div>
+            <div class="t-content">
+              <h4>العودة من قصر المنتزه إلى البيت</h4>
+              <p>≈ 2.5 كم (10 – 15 دقيقة بالباص)</p>
+            </div>
+            <span class="badge badge-travel">🚌 إلى البيت</span>
+          </div>
+
+          <div class="t-item type-spiritual">
+            <div class="t-time">7:15 – 8:15 م</div>
+            <div class="t-content">
+              <h4>كلمة روحية (2) (في البيت)</h4>
+              <p>الفقرة الروحية الثانية داخل بيت مارمينا المندرة</p>
+            </div>
+            <span class="badge badge-spiritual">✝️ كلمة روحية 2</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">8:15 – 8:30 م</div>
+            <div class="t-content">
+              <h4>استراحة سريعة (في البيت)</h4>
+              <p>فاصل قبل اجتماع الصلاة</p>
+            </div>
+            <span class="badge badge-travel">☕ استراحة</span>
+          </div>
+
+          <div class="t-item type-spiritual">
+            <div class="t-time">8:30 – 9:30 م</div>
+            <div class="t-content">
+              <h4>اجتماع صلاة (في البيت)</h4>
+              <p>وقت صلاة ختامي لليوم الأول</p>
+            </div>
+            <span class="badge badge-spiritual">✝️ اجتماع صلاة</span>
+          </div>
+
+          <div class="t-item type-meal-in last-dinner">
+            <div class="t-time">9:30 – 10:30 م</div>
+            <div class="t-content">
+              <h4>عشاء اليوم الأول – في الشقة (آخر حاجة في اليوم)</h4>
+              <p>ختام اليوم والنوم استعداداً لجولة وسط البلد صباحاً</p>
+            </div>
+            <span class="badge badge-meal-in">🍽️ على المؤتمر</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="day-block" data-day="d2">
+        <div class="day-header d2">
+          <h3>اليوم الثاني – الاثنين 15 فبراير 2027</h3>
+          <div class="day-meals-tag">فطار وغداء وعشاء: على المؤتمر</div>
+        </div>
+        <div class="timeline">
+          <div class="t-item type-meal-in">
+            <div class="t-time">8:00 – 9:00 ص</div>
+            <div class="t-content">
+              <h4>فطار اليوم الثاني (في البيت)</h4>
+              <p>في بيت مارمينا المندرة والاستعداد للتحرك</p>
+            </div>
+            <span class="badge badge-meal-in">🍽️ على المؤتمر</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">9:00 – 9:45 ص</div>
+            <div class="t-content">
+              <h4>التحرك من البيت إلى مكتبة الإسكندرية</h4>
+              <p>≈ 12 كم (30 – 45 دقيقة على الكورنيش) + 15 دقيقة نزول ودخول المكتبة</p>
+            </div>
+            <span class="badge badge-travel">🚌 من البيت</span>
+          </div>
+
+          <div class="t-item type-place">
+            <div class="t-time">10:00 – 12:00 ظ</div>
+            <div class="t-content">
+              <h4>مكتبة الإسكندرية</h4>
+              <p>تم ضبط الميعاد بدقة جوه توقيت رمضان الرسمي (<strong>10:00 ص – 2:00 ظ</strong>)</p>
+            </div>
+            <span class="badge badge-place">🏛️ زيارة</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">12:00 – 12:15 ظ</div>
+            <div class="t-content">
+              <h4>التحرك من مكتبة الإسكندرية إلى قلعة قايتباي</h4>
+              <p>≈ 3.5 كم (15 – 20 دقيقة عبر الكورنيش) — <em>أو 10 د لو هتاخدوا بديل زي المتحف اليوناني الروماني</em></p>
+            </div>
+            <span class="badge badge-travel">🚌 انتقال</span>
+          </div>
+
+          <div class="t-item type-place">
+            <div class="t-time">12:15 – 1:45 ظ</div>
+            <div class="t-content">
+              <h4>قلعة قايتباي (بحري) — <a href="#alternatives-section" style="color:var(--teal);text-decoration:underline;">شوف البدائل لو حابين تشيلوها</a></h4>
+              <p>جوه موعد رمضان الرسمي (9:00 ص – 4:00 م / شباك التذاكر يقفل 3:00 م)</p>
+            </div>
+            <span class="badge badge-place">🏛️ زيارة</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">1:45 – 2:00 م</div>
+            <div class="t-content">
+              <h4>التحرك من قلعة قايتباي إلى كاتدرائية مارمرقس</h4>
+              <p>≈ 2.5 كم (12 – 18 دقيقة إلى محطة الرمل)</p>
+            </div>
+            <span class="badge badge-travel">🚌 انتقال</span>
+          </div>
+
+          <div class="t-item type-place">
+            <div class="t-time">2:00 – 3:00 م</div>
+            <div class="t-content">
+              <h4>كاتدرائية مارمرقس (محطة الرمل)</h4>
+              <p>زيارة الكاتدرائية ومزار القديسين</p>
+            </div>
+            <span class="badge badge-place">✝️ مزار وزيارة</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">3:00 – 3:45 م</div>
+            <div class="t-content">
+              <h4>العودة من كاتدرائية مارمرقس إلى البيت</h4>
+              <p>≈ 13 كم (35 – 50 دقيقة — قبل ذروة زحمة ما قبل الفطار 4:00 – 5:15 م)</p>
+            </div>
+            <span class="badge badge-travel">🚌 إلى البيت</span>
+          </div>
+
+          <div class="t-item type-meal-in">
+            <div class="t-time">3:45 – 4:30 م</div>
+            <div class="t-content">
+              <h4>غداء اليوم الثاني (في البيت)</h4>
+              <p>وجبة غداء جماعية داخل بيت مارمينا المندرة</p>
+            </div>
+            <span class="badge badge-meal-in">🍽️ على المؤتمر</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">4:30 – 5:30 م</div>
+            <div class="t-content">
+              <h4>راحة (في الشقق)</h4>
+              <p>قسط راحة قبل التسبحة والكلمة الثالثة</p>
+            </div>
+            <span class="badge badge-travel">😴 راحة</span>
+          </div>
+
+          <div class="t-item type-spiritual">
+            <div class="t-time">5:30 – 6:30 م</div>
+            <div class="t-content">
+              <h4>تسبحة (في البيت)</h4>
+              <p>تم تبديلها مع المعمورة عشان الجو الروحي يكون هادي والملاهي تتزار بالليل</p>
+            </div>
+            <span class="badge badge-spiritual">✝️ تسبحة</span>
+          </div>
+
+          <div class="t-item type-spiritual">
+            <div class="t-time">6:30 – 7:30 م</div>
+            <div class="t-content">
+              <h4>كلمة روحية (3) – الختامية (في البيت)</h4>
+              <p>ختام الجانب الروحي للمؤتمر داخل بيت مارمينا</p>
+            </div>
+            <span class="badge badge-spiritual">✝️ كلمة روحية 3</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">7:30 – 7:45 م</div>
+            <div class="t-content">
+              <h4>استعداد وتغيير ملابس (في الشقق)</h4>
+              <p>جواكت تقيلة للبرد والهواء في المعمورة</p>
+            </div>
+            <span class="badge badge-travel">🧥 تجهيز</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">7:45 – 8:00 م</div>
+            <div class="t-content">
+              <h4>التحرك من البيت إلى ملاهي المعمورة</h4>
+              <p>≈ 4 كم (12 – 18 دقيقة بالباص)</p>
+            </div>
+            <span class="badge badge-travel">🚌 من البيت</span>
+          </div>
+
+          <div class="t-item type-place">
+            <div class="t-time">8:00 – 9:55 م</div>
+            <div class="t-content">
+              <h4>المعمورة (ملاهي المعمورة – كوتة بارك)</h4>
+              <p>الموعد المثالي في رمضان (الملاهي بتبدأ بقوة 8:00 م لـ 2:00 ص)</p>
+            </div>
+            <span class="badge badge-place">🎡 لعب وفسحة</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">9:55 – 10:15 م</div>
+            <div class="t-content">
+              <h4>العودة من ملاهي المعمورة إلى البيت</h4>
+              <p>≈ 4 كم (12 – 18 دقيقة بالباص)</p>
+            </div>
+            <span class="badge badge-travel">🚌 إلى البيت</span>
+          </div>
+
+          <div class="t-item type-meal-in last-dinner">
+            <div class="t-time">10:15 – 11:00 م</div>
+            <div class="t-content">
+              <h4>عشاء اليوم الثاني – في الشقة (آخر حاجة في اليوم)</h4>
+              <p>العودة من الملاهي + العشاء في الشقة (أجمل ختام لسهرة رمضان الشتوية)</p>
+            </div>
+            <span class="badge badge-meal-in">🍽️ على المؤتمر</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="day-block" data-day="d3">
+        <div class="day-header d3">
+          <h3>اليوم الثالث – الثلاثاء 16 فبراير 2027</h3>
+          <div class="day-meals-tag">فطار: على المؤتمر • غداء: بره المؤتمر</div>
+        </div>
+        <div class="timeline">
+          <div class="t-item type-meal-in">
+            <div class="t-time">8:30 – 9:15 ص</div>
+            <div class="t-content">
+              <h4>فطار اليوم الثالث (في البيت)</h4>
+              <p>آخر وجبة داخل بيت مارمينا المندرة</p>
+            </div>
+            <span class="badge badge-meal-in">🍽️ على المؤتمر</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">9:15 – 10:00 ص</div>
+            <div class="t-content">
+              <h4>تحضير الشنط وتسليم الشقق (Checkout)</h4>
+              <p>تسليم الغرف وتحميل الشنط في الباص</p>
+            </div>
+            <span class="badge badge-travel">🧳 مغادرة البيت</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">10:00 – 10:35 ص</div>
+            <div class="t-content">
+              <h4>التحرك من البيت إلى كنيسة مارجرجس سبورتنج</h4>
+              <p>≈ 9.5 كم (25 – 35 دقيقة بالباص)</p>
+            </div>
+            <span class="badge badge-travel">🚌 من البيت</span>
+          </div>
+
+          <div class="t-item type-place">
+            <div class="t-time">10:45 – 12:15 ظ</div>
+            <div class="t-content">
+              <h4>كنيسة مارجرجس سبورتنج</h4>
+              <p>زيارة الكنيسة ومزار الآباء الكهنة (أبونا بيشوي كامل)</p>
+            </div>
+            <span class="badge badge-place">✝️ مزار وزيارة</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">12:15 – 12:25 ظ</div>
+            <div class="t-content">
+              <h4>التحرك من مارجرجس سبورتنج إلى فطائر دهب</h4>
+              <p>≈ 500 متر (5 – 8 دقايق مشي فقط في نفس المنطقة)</p>
+            </div>
+            <span class="badge badge-travel">🚶 مشي</span>
+          </div>
+
+          <div class="t-item type-meal-out">
+            <div class="t-time">12:30 – 2:00 ظ</div>
+            <div class="t-content">
+              <h4>غداء اليوم الثالث – فطائر دهب (فرع سبورتنج)</h4>
+              <p>182 ش عمر لطفي • ⚠️ <strong>لازم التأكد بالتليفون من فتح الصالة الظهر في رمضان</strong></p>
+            </div>
+            <span class="badge badge-warn">🍕 بره المؤتمر</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">2:00 – 2:15 م</div>
+            <div class="t-content">
+              <h4>التجمع وركوب الباص في سبورتنج</h4>
+              <p>التأكد من العدد والشنط قبل الانطلاق</p>
+            </div>
+            <span class="badge badge-travel">🚌 تجمع</span>
+          </div>
+
+          <div class="t-item type-travel">
+            <div class="t-time">2:15 – 5:15 م</div>
+            <div class="t-content">
+              <h4>رحلة العودة من الإسكندرية إلى القناطر الخيرية</h4>
+              <p>≈ 200 كم (2:45 – 3:15 ساعة — الوصول قبل/مع أذان المغرب 5:29 م)</p>
+            </div>
+            <span class="badge badge-travel">🚌 عودة</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALTERNATIVES TO QAITBAY -->
+    <section id="alternatives-section">
+      <div class="section-head">
+        <div>
+          <h2>🔄 بدائل مقترحة لو حابين تشيلوا قلعة قايتباي</h2>
+          <p>كلها أماكن <strong>على نفس خط اليوم الثاني (الاثنين 12:15 – 1:45 ظ)</strong> بين مكتبة الإسكندرية وكاتدرائية مارمرقس، ومواعيدها متأكدين منها في رمضان.</p>
+        </div>
+      </div>
+
+      <div class="routes-grid">
+        <div class="card route-day-card d2">
+          <img class="alt-img" src="images/greco_roman.jpg" alt="المتحف اليوناني الروماني الإسكندرية" loading="lazy" onclick="openLightbox('images/greco_roman.jpg', 'المتحف اليوناني الروماني – الإسكندرية (بديل 1)')" />
+          <h3><span>1. المتحف اليوناني الروماني</span> <span class="badge badge-meal-in">الأقوى والأقرب ⭐</span></h3>
+          <p style="font-size:0.9rem;color:var(--muted);margin-bottom:8px;">
+            مجدّد بالكامل، مكيّف (مثالي لو الجو برد أو مطر في فبراير)، ومحتواه التاريخي رائع للشباب.
+          </p>
+          <div class="leg-stats">
+            <span class="stat-chip">🚗 5–10 د من المكتبة والكاتدرائية</span>
+            <span class="stat-chip time">🌙 رمضان: 9 ص – 4 م (تذاكر 3 م)</span>
+          </div>
+        </div>
+
+        <div class="card route-day-card d3">
+          <img class="alt-img" src="images/royal_jewelry.jpg" alt="متحف المجوهرات الملكية الإسكندرية" loading="lazy" onclick="openLightbox('images/royal_jewelry.jpg', 'متحف المجوهرات الملكية – زيزينيا (بديل 2)')" />
+          <h3><span>2. متحف المجوهرات الملكية</span> <span class="badge badge-place">أشيك صور</span></h3>
+          <p style="font-size:0.9rem;color:var(--muted);margin-bottom:8px;">
+            قصر فاطمة الزهراء بزيزينيا — تجربة بصرية فخمة جداً ومحبوبة للشباب (ممكن يتزار بعد الكاتدرائية لو بدّلنا الترتيب قبل 2 ظ).
+          </p>
+          <div class="leg-stats">
+            <span class="stat-chip">🚗 في طريق الرجوع للمندرة</span>
+            <span class="stat-chip time">🌙 رمضان: 9 ص – 3 م (تذاكر 2 ظ)</span>
+          </div>
+        </div>
+
+        <div class="card route-day-card d1">
+          <img class="alt-img" src="images/national_museum.jpg" alt="متحف الإسكندرية القومي" loading="lazy" onclick="openLightbox('images/national_museum.jpg', 'متحف الإسكندرية القومي – شارع فؤاد (بديل 3)')" />
+          <h3><span>3. متحف الإسكندرية القومي</span> <span class="badge badge-meal-out">شارع فؤاد</span></h3>
+          <p style="font-size:0.9rem;color:var(--muted);margin-bottom:8px;">
+            قصر أثري أنيق جداً في شارع فؤاد (أقدم شوارع الإسكندرية) وبيضم الآثار المصرية واليونانية والقبطية والإسلامية في مكان واحد.
+          </p>
+          <div class="leg-stats">
+            <span class="stat-chip">🚗 7–10 د من المكتبة</span>
+            <span class="stat-chip time">🌙 رمضان: 9 ص – 3 م (تذاكر 2 ظ)</span>
+          </div>
+        </div>
+
+        <div class="card route-day-card">
+          <img class="alt-img" src="images/roman_theater.jpg" alt="المسرح الروماني كوم الدكة الإسكندرية" loading="lazy" onclick="openLightbox('images/roman_theater.jpg', 'المسرح الروماني – كوم الدكة (بديل 4)')" />
+          <h3><span>4. المسرح الروماني (كوم الدكة)</span> <span class="badge badge-travel">أثري ومفتوح</span></h3>
+          <p style="font-size:0.9rem;color:var(--muted);margin-bottom:8px;">
+            قريب جداً من محطة الرمل والكاتدرائية، مكان تاريخي جميل للتمشية والتصوير الجماعي.
+          </p>
+          <div class="leg-stats">
+            <span class="stat-chip">🚗 5–8 د من الكاتدرائية</span>
+            <span class="stat-chip time">🌙 رمضان: 9 ص – 4 م (تذاكر 3 م)</span>
+          </div>
+        </div>
+
+        <div class="card route-day-card">
+          <img class="alt-img" src="images/stanley.jpg" alt="كوبري ستانلي الإسكندرية ليلاً" loading="lazy" onclick="openLightbox('images/stanley.jpg', 'كوبري ستانلي – الإسكندرية (بديل 5)')" />
+          <h3><span>5. كوبري ستانلي + تمشية وسط البلد</span> <span class="badge badge-meal-in">مجاني 100%</span></h3>
+          <p style="font-size:0.9rem;color:var(--muted);margin-bottom:8px;">
+            أيقونة التصوير في إسكندرية على الكورنيش في طريق الرجوع — بدون تذاكر وبدون قيود مواعيد في رمضان.
+          </p>
+          <div class="leg-stats">
+            <span class="stat-chip">🚗 على طريق الكورنيش</span>
+            <span class="stat-chip walk">🌙 مفتوح 24 ساعة</span>
+          </div>
+        </div>
+
+        <div class="card route-day-card" style="border-top-color:var(--purple);">
+          <div class="photo-placeholder" style="height:155px;border-radius:12px;margin-bottom:12px;background:linear-gradient(135deg,#4c1d95,#7c3aed);">
+            <span class="big-icon">✝️</span>
+            <strong>الأنبا تكلا – الإبراهيمية</strong>
+            <small>أو مارمينا فلمنج</small>
+          </div>
+          <h3><span>6. بديل روحي: الأنبا تكلا (الإبراهيمية)</span> <span class="badge badge-spiritual">كنيسة</span></h3>
+          <p style="font-size:0.9rem;color:var(--muted);margin-bottom:8px;">
+            لو عايزين تزودوا زيارة كنسية جميلة في الإبراهيمية قريبة من المكتبة وسبورتنج، أو كنيسة مارمينا فلمنج.
+          </p>
+          <div class="leg-stats">
+            <span class="stat-chip">🚗 10 د من المكتبة</span>
+            <span class="stat-chip walk">✝️ مفتوحة يومياً</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RAMADAN HOURS VERIFICATION -->
+    <section id="ramadan-section">
+      <div class="section-head">
+        <div>
+          <h2>🌙 التحقق من مواعيد الأماكن في رمضان 2027</h2>
+          <p>مقارنة بين الميعاد اللي حطيناه في الجدول وبين مواعيد التشغيل المعتادة في رمضان، مع أرقام التليفونات للتأكيد النهائي.</p>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المكان</th>
+              <th>ميعادنا في الجدول</th>
+              <th>مواعيد العمل في رمضان</th>
+              <th>الحالة / ملاحظة مهمة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>مكتبة الإسكندرية</strong></td>
+              <td>الاثنين 10:00 ص – 12:00 ظ</td>
+              <td><strong>10:00 ص – 2:00 ظ</strong><br /><small>(السبت إلى الخميس)</small></td>
+              <td><span class="badge badge-meal-in">✅ مؤكد ومضبوط</span><br /><small>مناسبة جداً الصبح (يوم الاثنين شغالة).</small></td>
+            </tr>
+            <tr>
+              <td><strong>قلعة قايتباي</strong></td>
+              <td>الاثنين 12:15 – 1:45 ظ</td>
+              <td><strong>9:00 ص – 4:00 عصراً</strong><br /><small>(آخر شباك تذاكر 3:00 م)</small></td>
+              <td><span class="badge badge-meal-in">✅ مؤكد ومضبوط</span><br /><small>شاملة توقيت ممتاز قبل إغلاق التذاكر.</small></td>
+            </tr>
+            <tr>
+              <td><strong>حدائق قصر المنتزه</strong></td>
+              <td>الأحد 5:30 – 7:00 م</td>
+              <td><strong>8:00 ص – 11:00 مساءً</strong><br /><small>(يومياً طوال الأسبوع)</small></td>
+              <td><span class="badge badge-meal-in">✅ مؤكد ومضبوط</span><br /><small>تذكرة ≈ 50 ج للفرد. الباص يركن عند البوابة.</small></td>
+            </tr>
+            <tr>
+              <td><strong>ملاهي المعمورة (كوتة بارك)</strong></td>
+              <td>الاثنين 7:45 – 9:55 م</td>
+              <td><strong>بعد المغرب (8:00–9:00 م) – 2:00/3:00 ص</strong></td>
+              <td><span class="badge badge-meal-out">🟡 مناسب جداً</span><br /><small>في رمضان بتفتح متأخر عن الأيام العادية؛ ميعادنا 8 م مضبوط (يفضل التأكد يومها).</small></td>
+            </tr>
+            <tr>
+              <td><strong>دير أبو سيفين سيدي كرير</strong></td>
+              <td>الأحد 7:45 – 11:15 ص<br /><small>(قداس + زيارة)</small></td>
+              <td>مواعيد أديرة الراهبات متغيرة حسب الموسم والقرار التنظيمي</td>
+              <td><span class="badge badge-warn">⚠️ تأكيد تليفوني ضروري</span><br /><small>تأكد من فتح الدير للزوار يوم الأحد وميعاد القداس واستقبال الباص.</small></td>
+            </tr>
+            <tr>
+              <td><strong>فطائر وبيتزا دهب (سبورتنج)</strong></td>
+              <td>الثلاثاء 12:30 – 2:00 ظ</td>
+              <td><strong>تحذير:</strong> مطاعم الفطير غالباً بتفتح قبل المغرب حتى السحور في رمضان!</td>
+              <td><span class="badge badge-warn">⚠️ تأكيد ضروري جداً</span><br /><small>اتصل بفرع سبورتنج: <strong>035911154</strong> / <strong>01559553951</strong> — لو مقفول الظهر، جهز بديل في سبورتنج.</small></td>
+            </tr>
+            <tr>
+              <td><strong>كاتدرائية مارمرقس ومارجرجس سبورتنج</strong></td>
+              <td>الاثنين 2:00 م / الثلاثاء 10:45 ص</td>
+              <td>مفتوحان نهاراً ومساءً طوال الأسبوع</td>
+              <td><span class="badge badge-meal-in">✅ متاح</span><br /><small>تنسيق دخول مجموعة كبيرة ومكان وقوف الباص (خصوصاً في محطة الرمل).</small></td>
+            </tr>
+            <tr>
+              <td><strong>بيت مارمينا المندرة</strong></td>
+              <td>مقر الإقامة (14–16 فبراير)</td>
+              <td>متاح 24 ساعة للمؤتمرات المحجوزة</td>
+              <td><span class="badge badge-meal-in">✅ مقر الإقامة</span><br /><small>العنوان: خلف 706 طريق الجيش (ش محمد زيتون) — ت: <strong>035560701</strong></small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ORGANIZER CHECKLIST -->
+    <section id="checklist-section">
+      <div class="section-head">
+        <div>
+          <h2>✅ قائمة تأكيدات المنظم قبل السفر</h2>
+          <p>تقدر تعلم على كل بند وتتحفظ تلقائياً على جهازك.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="checklist" id="checklist"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>مؤتمر الشتاء – الإسكندرية 2027 (14–16 فبراير)</strong> • بيت مارمينا المندرة
+    <br />
+    ملاحظة: أوقات الطريق والمسافات تقديرية بالباص وقد تختلف حسب حالة المرور، ويُرجى التأكيد التليفوني النهائي قبل السفر لمواعيد رمضان.
+  </footer>
+
+  <div class="toast" id="toast">تم النسخ!</div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="إغلاق">×</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-title" id="lightboxTitle"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    // Data: verified approximate coordinates & details
+    const PLACES = [
+      {
+        id: 'qanater',
+        name: 'القناطر الخيرية (نقطة التحرك والعودة)',
+        short: 'القناطر الخيرية',
+        coords: [30.1936, 31.1321],
+        color: '#7c3aed',
+        label: 'ق',
+        days: ['full'],
+        time: 'التحرك 5:00 ص الأحد • العودة ≈ 5:15 م الثلاثاء',
+        ramadan: 'نقطة الانطلاق والعودة',
+        note: 'محافظة القليوبية — المسافة للإسكندرية ≈ 200–215 كم.',
+        gmaps: 'https://www.google.com/maps/search/?api=1&query=30.1936,31.1321'
+      },
+      {
+        id: 'abusefein',
+        name: 'دير الشهيد أبو سيفين – سيدي كرير',
+        short: 'دير أبو سيفين سيدي كرير',
+        coords: [31.0168, 29.6458],
+        color: '#d97706',
+        label: '1',
+        days: ['alex', 'day1', 'full'],
+        time: 'الأحد 7:45 – 11:15 ص (قداس + فطار بعده + زيارة)',
+        ramadan: '⚠️ تأكد تليفونياً من ميعاد قداس الأحد وزيارة المجموعات',
+        note: 'الكيلو 36 طريق الإسكندرية - مطروح الساحلي (غرب الإسكندرية).',
+        gmaps: 'https://www.google.com/maps/search/?api=1&query=دير+ابو+سيفين+سيدي+كرير+الاسكندرية'
+      },
+      {
+        id: 'marmina',
+        name: 'بيت مارمينا المندرة (مقر الإقامة)',
+        short: 'بيت مارمينا المندرة',
+        coords: [31.2740, 30.0085],
+        color: '#0b2545',
+        label: '⌂',
+        days: ['alex', 'day1', 'day2', 'day3', 'full'],
+        time: 'مقر الإقامة والغداء والعشاء والكلمات الروحية',
+        ramadan: 'خلف 706 طريق الجيش (ش محمد زيتون) — ت: 035560701',
+        note: 'العشاء اليوم الأول والتاني آخر حاجة في اليوم جوه الشقة.',
+        gmaps: 'https://www.google.com/maps/search/?api=1&query=كنيسة+مارمينا+المندرة+الاسكندرية',
+        img: 'images/corniche_night.jpg'
+      },
+      {
+        id: 'montaza',
+        name: 'حدائق قصر المنتزه',
+        short: 'قصر المنتزه',
+        coords: [31.2887, 30.0160],
+        color: '#d97706',
+        label: '2',
+        days: ['alex', 'day1', 'full'],
+        time: 'الأحد 5:30 – 7:00 م',
+        ramadan: '✅ مفتوح 8:00 ص – 11:00 م (تذكرة ≈ 50 ج)',
+        note: 'على بعد 10–15 دقيقة من بيت مارمينا. الباص يركن خارج البوابات.',
+        gmaps: 'https://www.google.com/maps/search/?api=1&query=31.2887,30.0160',
+        img: 'images/montaza.jpg'
+      },
+      {
+        id: 'biblio',
+        name: 'مكتبة الإسكندرية',
+        short: 'مكتبة الإسكندرية',
+        coords: [31.2089, 29.9092],
+        color: '#0284c7',
+        label: '3',
+        days: ['alex', 'day2', 'full'],
+        time: 'الاثنين 10:00 ص – 12:00 ظ',
+        ramadan: '✅ مواعيد رمضان: 10:00 ص – 2:00 ظ (السبت للخميس)',
+        note: 'على الكورنيش في منطقة الشاطبي (30–45 د من المندرة).',
+        gmaps: 'https://www.google.com/maps/search/?api=1&query=31.2089,29.9092',
+        img: 'images/biblio.jpg'
+      },
+      {
+        id: 'qaitbay',
+        name: 'قلعة قايتباي (بحري)',
+        short: 'قلعة قايتباي',
+        coords: [31.2137, 29.8854],
+        color: '#0284c7',
+        label: '4',
+        days: ['alex', 'day2', 'full'],
+        time: 'الاثنين 12:15 – 1:45 ظ',
+        ramadan: '✅ مواعيد رمضان: 9:00 ص – 4:00 م (شباك التذاكر 3:00 م)',
+        note: '15–20 دقيقة من المكتبة باتجاه بحري / الأنفوشي.',
+        gmaps: 'https://www.google.com/maps/search/?api=1&query=31.2137,29.8854',
+        img: 'images/qaitbay.jpg'
+      },
+      {
+        id: 'cathedral',
+        name: 'كاتدرائية مارمرقس (المرقسية)',
+        short: 'كاتدرائية مارمرقس',
+        coords: [31.1983, 29.8994],
+        color: '#0284c7',
+        label: '5',
+        days: ['alex', 'day2', 'full'],
+        time: 'الاثنين 2:00 – 3:00 م',
+        ramadan: '✅ مفتوحة نهاراً ومساءً (19 ش كنيسة الأقباط - محطة الرمل)',
+        note: '12–18 دقيقة من قلعة قايتباي.',
+        gmaps: 'https://www.google.com/maps/search/?api=1&query=31.1983,29.8994',
+        img: 'images/cathedral.jpg'
+      },
+      {
+        id: 'maamoura',
+        name: 'ملاهي المعمورة (كوتة بارك)',
+        short: 'ملاهي المعمورة',
+        coords: [31.2885, 30.0330],
+        color: '#0284c7',
+        label: '6',
+        days: ['alex', 'day2', 'full'],
+        time: 'الاثنين 7:45 – 9:55 م (ساعتين لعب بالليل)',
+        ramadan: '🟡 في رمضان تبدأ بقوة 8:00–9:00 م وحتى 2:00–3:00 ص',
+        note: 'تم تبديلها مع التسبحة للاستمتاع بكل الألعاب شغالة بالليل.',
+        gmaps: 'https://www.google.com/maps/search/?api=1&query=31.2885,30.0330',
+        img: 'images/maamoura.jpg'
+      },
+      {
+        id: 'stgeorge',
+        name: 'كنيسة مارجرجس سبورتنج',
+        short: 'مارجرجس سبورتنج',
+        coords: [31.2163, 29.9284],
+        color: '#059669',
+        label: '7',
+        days: ['alex', 'day3', 'full'],
+        time: 'الثلاثاء 10:45 ص – 12:15 ظ',
+        ramadan: '✅ مفتوحة طوال اليوم (25–35 د من بيت مارمينا)',
+        note: 'مزار القمص بيشوي كامل والآباء الكهنة.',
+        gmaps: 'https://www.google.com/maps/search/?api=1&query=31.2163,29.9284'
+      },
+      {
+        id: 'dahab',
+        name: 'فطائر وبيتزا دهب (فرع سبورتنج)',
+        short: 'فطائر دهب – سبورتنج',
+        coords: [31.2138, 29.9325],
+        color: '#059669',
+        label: '8',
+        days: ['alex', 'day3', 'full'],
+        time: 'الثلاثاء 12:30 – 2:00 ظ (غداء بره المؤتمر)',
+        ramadan: '⚠️ تأكد تليفونياً من الفتح الظهر في رمضان: 035911154 / 01559553951',
+        note: '182 شارع عمر لطفي أمام نادي سبورتنج (5–8 دقايق مشي من الكنيسة).',
+        gmaps: 'https://www.google.com/maps/search/?api=1&query=فطائر+دهب+سبورتنج+الاسكندرية',
+        img: 'images/feteer.jpg'
+      }
+    ];
+
+    const ROUTES = {
+      day1: {
+        title: 'مسار اليوم الأول (الأحد): القناطر ← دير أبو سيفين ← المندرة ↔ المنتزه',
+        color: '#d97706',
+        ids: ['abusefein', 'marmina', 'montaza', 'marmina']
+      },
+      day2: {
+        title: 'مسار اليوم الثاني (الاثنين): المندرة ← المكتبة ← القلعة ← الكاتدرائية ← المندرة ↔ المعمورة',
+        color: '#0284c7',
+        ids: ['marmina', 'biblio', 'qaitbay', 'cathedral', 'marmina', 'maamoura', 'marmina']
+      },
+      day3: {
+        title: 'مسار اليوم الثالث (الثلاثاء): المندرة ← مارجرجس سبورتنج ← فطائر دهب (ثم العودة للقناطر)',
+        color: '#059669',
+        ids: ['marmina', 'stgeorge', 'dahab']
+      },
+      full: {
+        title: 'المسار الكامل من القناطر الخيرية ← سيدي كرير ← الإسكندرية ← القناطر',
+        color: '#7c3aed',
+        ids: ['qanater', 'abusefein', 'marmina', 'montaza', 'biblio', 'qaitbay', 'cathedral', 'maamoura', 'stgeorge', 'dahab', 'qanater']
+      }
+    };
+
+    const map = L.map('map', { scrollWheelZoom: true }).setView([31.22, 29.93], 11);
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      maxZoom: 19
+    }).addTo(map);
+
+    let markersLayer = L.layerGroup().addTo(map);
+    let routeLayer = L.layerGroup().addTo(map);
+    const markerById = {};
+
+    function getPlace(id) {
+      return PLACES.find(p => p.id === id);
+    }
+
+    function createIcon(place) {
+      return L.divIcon({
+        className: '',
+        html: `<div class="custom-marker" style="background:${place.color}">${place.label}</div>`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 16],
+        popupAnchor: [0, -16]
+      });
+    }
+
+    function filterMap(mode, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+
+      markersLayer.clearLayers();
+      routeLayer.clearLayers();
+      const panel = document.getElementById('stopsPanel');
+      panel.innerHTML = '';
+
+      const filtered = PLACES.filter(p => p.days.includes(mode));
+      const boundsCoords = [];
+
+      filtered.forEach(p => {
+        const imgHtml = p.img
+          ? `<img src="${p.img}" alt="${p.short}" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:6px;display:block;" />`
+          : '';
+        const marker = L.marker(p.coords, { icon: createIcon(p) }).bindPopup(`
+          <div>
+            ${imgHtml}
+            <strong style="color:#0b2545;font-size:0.98rem;">${p.name}</strong><br />
+            <span style="font-size:0.84rem;color:#334155;">🕒 ${p.time}</span><br />
+            <span style="font-size:0.82rem;color:#b45309;">${p.ramadan}</span><br />
+            <span style="font-size:0.8rem;color:#64748b;">${p.note}</span><br />
+            <a class="popup-btn" href="${p.gmaps}" target="_blank" rel="noopener">افتح في خرائط جوجل ↗</a>
+          </div>
+        `);
+        marker.addTo(markersLayer);
+        markerById[p.id] = marker;
+        boundsCoords.push(p.coords);
+
+        const item = document.createElement('div');
+        item.className = 'stop-item';
+        item.innerHTML = `
+          <div class="stop-num" style="background:${p.color}">${p.label}</div>
+          <div class="stop-meta">
+            <h4>${p.short}</h4>
+            <p>${p.time}</p>
+          </div>
+        `;
+        item.onclick = () => {
+          map.setView(p.coords, Math.max(map.getZoom(), 14), { animate: true });
+          marker.openPopup();
+        };
+        panel.appendChild(item);
+      });
+
+      const titleEl = document.getElementById('mapSummaryTitle');
+      if (mode === 'alex') {
+        titleEl.textContent = 'كل أماكن المؤتمر داخل الإسكندرية (9 محطات شاملة بيت الإقامة)';
+        // Show subtle day lines
+        ['day1', 'day2', 'day3'].forEach(d => {
+          const r = ROUTES[d];
+          const latlngs = r.ids.map(id => getPlace(id).coords);
+          L.polyline(latlngs, { color: r.color, weight: 3.5, opacity: 0.72, dashArray: d === 'day1' ? '7,7' : null }).addTo(routeLayer);
+        });
+      } else {
+        const r = ROUTES[mode];
+        titleEl.textContent = r.title;
+        const latlngs = r.ids.map(id => getPlace(id).coords);
+        L.polyline(latlngs, {
+          color: r.color,
+          weight: 4.5,
+          opacity: 0.88,
+          dashArray: mode === 'full' ? '8,8' : null
+        }).addTo(routeLayer);
+      }
+
+      if (boundsCoords.length) {
+        map.fitBounds(boundsCoords, { padding: [36, 36], maxZoom: mode === 'alex' ? 12 : 14 });
+      }
+    }
+
+    // Schedule Filter
+    function filterSchedule(day, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.day-block').forEach(block => {
+        block.style.display = (day === 'all' || block.dataset.day === day) ? 'block' : 'none';
+      });
+    }
+
+    // Organizer Checklist with localStorage
+    const CHECK_ITEMS = [
+      'الاتصال بدير أبو سيفين سيدي كرير للتأكد من ميعاد قداس الأحد 14 فبراير ودخول الباص',
+      'الاتصال بفطائر دهب سبورتنج (035911154 / 01559553951) للتأكد من فتح الصالة الظهر في رمضان (وإلا تجهيز بديل)',
+      'تأكيد ميعاد تشغيل ملاهي المعمورة (كوتة بارك) يوم الاثنين 15 فبراير الساعة 8:00 م',
+      'تجهيز وجبات/سندوتشات فطار اليوم الأول (بعد القداس) أو تنسيق استراحة على الطريق',
+      'التأكد من إحضار جواكت تقيلة (المنتزه والمعمورة والقلعة برد وهواء بالليل في فبراير)',
+      'تأكيد حجز وتسكين الشقق ووجبات (غداء وعشاء اليوم 1 + فطار وغداء وعشاء اليوم 2 + فطار اليوم 3) مع بيت مارمينا',
+      'التأكد من وجود تذاكر/رسوم إضافية واضحة للمشتركين (المنتزه ≈ 50 ج، القلعة، المكتبة، ملاهي المعمورة)',
+      'تنسيق وقوف الباص في محطة الرمل (الكاتدرائية) وعند بوابات حدائق المنتزه'
+    ];
+
+    const STORE_KEY = 'alex2027_checklist_v1';
+    let checked = {};
+    try { checked = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { checked = {}; }
+
+    const checklistEl = document.getElementById('checklist');
+    CHECK_ITEMS.forEach((text, i) => {
+      const label = document.createElement('label');
+      label.className = 'check-item' + (checked[i] ? ' done' : '');
+      label.innerHTML = `<input type="checkbox" ${checked[i] ? 'checked' : ''} /><span>${text}</span>`;
+      const input = label.querySelector('input');
+      input.onchange = () => {
+        checked[i] = input.checked;
+        label.classList.toggle('done', input.checked);
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(checked)); } catch (e) {}
+      };
+      checklistEl.appendChild(label);
+    });
+
+    // WhatsApp Copy
+    function copyWhatsApp() {
+      const msg = [
+        '❄️ *مؤتمر الشتاء – الإسكندرية 2027* ❄️',
+        '📅 *المواعيد:* 14 – 15 – 16 فبراير 2027 (الأحد - الاثنين - الثلاثاء)',
+        '🏠 *الإقامة:* بيت مارمينا المندرة',
+        '',
+        '— *اليوم الأول (الأحد 14 فبراير)* —',
+        '• 5:00 – 7:45 ص: تحرك من القناطر لدير أبو سيفين سيدي كرير (صيام للتناول)',
+        '• 7:45 – 9:30 ص: قداس الأحد في دير أبو سيفين',
+        '• 9:30 – 10:15 ص: فطار اليوم الأول (بره المؤتمر - بعد القداس)',
+        '• 10:15 – 11:15 ص: استكمال زيارة دير أبو سيفين',
+        '• 11:15 ص – 12:15 ظ: تحرك من الدير إلى البيت',
+        '• 12:15 – 1:15 ظ: وصول وتسكين في بيت مارمينا',
+        '• 1:15 – 2:15 ظ: كلمة روحية (1) في البيت',
+        '• 2:15 – 3:15 ظ: غداء اليوم الأول (على المؤتمر)',
+        '• 3:15 – 5:15 م: راحة من السفر',
+        '• 5:15 – 5:30 م: تحرك من البيت إلى قصر المنتزه',
+        '• 5:30 – 7:00 م: حدائق قصر المنتزه',
+        '• 7:00 – 7:15 م: عودة من المنتزه إلى البيت',
+        '• 7:15 – 8:15 م: كلمة روحية (2) في البيت',
+        '• 8:15 – 8:30 م: استراحة سريعة',
+        '• 8:30 – 9:30 م: اجتماع صلاة في البيت',
+        '• 9:30 – 10:30 م: عشاء في الشقة (على المؤتمر - آخر حاجة)',
+        '',
+        '— *اليوم الثاني (الاثنين 15 فبراير)* —',
+        '• 8:00 – 9:00 ص: فطار (على المؤتمر) في البيت',
+        '• 9:00 – 9:45 ص: تحرك من البيت إلى مكتبة الإسكندرية',
+        '• 10:00 – 12:00 ظ: مكتبة الإسكندرية',
+        '• 12:00 – 12:15 ظ: تحرك من المكتبة إلى قلعة قايتباي',
+        '• 12:15 – 1:45 ظ: قلعة قايتباي',
+        '• 1:45 – 2:00 م: تحرك من القلعة إلى الكاتدرائية',
+        '• 2:00 – 3:00 م: كاتدرائية مارمرقس (محطة الرمل)',
+        '• 3:00 – 3:45 م: عودة من الكاتدرائية إلى البيت',
+        '• 3:45 – 4:30 م: غداء (على المؤتمر) في البيت',
+        '• 4:30 – 5:30 م: راحة',
+        '• 5:30 – 6:30 م: تسبحة في البيت',
+        '• 6:30 – 7:30 م: كلمة روحية (3) في البيت',
+        '• 7:30 – 7:45 م: استعداد وتغيير ملابس',
+        '• 7:45 – 8:00 م: تحرك من البيت إلى ملاهي المعمورة',
+        '• 8:00 – 9:55 م: ملاهي المعمورة 🎡',
+        '• 9:55 – 10:15 م: عودة من المعمورة إلى البيت',
+        '• 10:15 – 11:00 م: عشاء في الشقة (على المؤتمر - آخر حاجة)',
+        '',
+        '— *اليوم الثالث (الثلاثاء 16 فبراير)* —',
+        '• 8:30 – 9:15 ص: فطار (على المؤتمر) في البيت',
+        '• 9:15 – 10:00 ص: تحضير الشنط وتسليم الشقق',
+        '• 10:00 – 10:35 ص: تحرك من البيت إلى مارجرجس سبورتنج',
+        '• 10:45 – 12:15 ظ: كنيسة مارجرجس سبورتنج',
+        '• 12:15 – 12:25 ظ: مشي من الكنيسة إلى فطائر دهب',
+        '• 12:30 – 2:00 ظ: غداء بره المؤتمر (فطائر دهب – سبورتنج)',
+        '• 2:00 – 2:15 م: التجمع وركوب الباص',
+        '• 2:15 – 5:15 م: عودة من الإسكندرية إلى القناطر الخيرية',
+        '',
+        '🧥 *تنبيه مهم:* الجو برد جداً بالليل على البحر في فبراير، الكل يعمل حسابه في جاكيت تقيل!'
+      ].join('\n');
+
+      navigator.clipboard.writeText(msg).then(() => {
+        showToast('✅ تم نسخ برنامج المؤتمر للواتساب!');
+      }).catch(() => {
+        showToast('تعذر النسخ التلقائي — يمكنك التحديد والنسخ يدوياً');
+      });
+    }
+
+    function showToast(text) {
+      const t = document.getElementById('toast');
+      t.textContent = text;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function openLightbox(src, title) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxTitle').textContent = title || '';
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Initialize map view
+    filterMap('alex', document.querySelector('#map-section .tab-btn'));
+  </script>
+</body>
+</html>
